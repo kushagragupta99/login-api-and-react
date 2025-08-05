@@ -1,13 +1,22 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+import Authentication from './authentication.js';
+import Dashboard from './dashboard';// the after login page
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <Router>
+      <Routes>
+    <Route path='/'element={<Authentication/>}/>
+    <Route path='/dashboard' element={<Dashboard/>}/>
+    </Routes>
+      </Router>
+  
   </React.StrictMode>
 );
 
